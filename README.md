@@ -1,15 +1,11 @@
-# Audio Cover Studio (v1.2)
+# Audio Cover Studio
 
-基于 **.NET 10 WPF + ATL.NET** 重构的极简黑白灰设计师风格音频封面工作台（原 Python/Tkinter 项目 `AudioCoverRemover` 的全面架构升级版）。
+基于 **.NET 10 WPF + ATL.NET** 重构的极简黑白灰设计师风格音频封面工作台
 
 ![Audio Cover Studio v1.2](preview.png)
 
 ## 核心特性
 
-- **极简黑白灰设计师界面（Monochrome Studio）**
-  - 无边框定制窗口 chrome，纯黑白灰中性色板，支持 **暗黑（Obsidian） / 纯白（Paper）** 一键切换。
-  - **中文 / English** 实时双语切换。
-  - 虚拟化高性能曲目列表（`VirtualizingPanel`），万级曲目流畅滚动。
 - **支持 18+ 种音频格式**
   - `.mp3`, `.flac`, `.ogg`, `.opus`, `.m4a`, `.mp4`, `.aac`, `.alac`, `.wav`, `.aiff`, `.aif`, `.ape`, `.wv`, `.mpc`, `.wma`, `.dsf`, `.mka`, `.tta`。
 - **7 大专业封面与元数据批处理模式**
