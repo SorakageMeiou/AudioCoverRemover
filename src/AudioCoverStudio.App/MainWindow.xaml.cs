@@ -5,6 +5,9 @@ using System.IO;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Input;
+using System.Windows.Media;
+using System.Windows.Media.Imaging;
+using System.Windows.Threading;
 using AudioCoverStudio.App.Localization;
 using AudioCoverStudio.App.Themes;
 using AudioCoverStudio.App.Utils;
@@ -34,6 +37,26 @@ public partial class MainWindow : Window
                     LogListBox.ScrollIntoView(LogListBox.Items[^1]);
             };
         }
+    }
+
+    public Task LoadInitialPathsAsync(IEnumerable<string> paths) => _vm.AddPathsAsync(paths);
+
+    public void CaptureToPng(string outputPath)
+    {
+        UpdateLayout();
+        Dispatcher.Invoke(() => { }, DispatcherPriority.Render);
+
+        var dpi = VisualTreeHelper.GetDpi(this);
+        int width = Math.Max(1, (int)Math.Round(ActualWidth * dpi.DpiScaleX));
+        int height = Math.Max(1, (int)Math.Round(ActualHeight * dpi.DpiScaleY));
+
+        var rtb = new RenderTargetBitmap(width, height, dpi.PixelsPerInchX, dpi.PixelsPerInchY, PixelFormats.Pbgra32);
+        rtb.Render(RootFrameBorder);
+
+        var encoder = new PngBitmapEncoder();
+        encoder.Frames.Add(BitmapFrame.Create(rtb));
+        using var fs = File.Create(outputPath);
+        encoder.Save(fs);
     }
 
     // ====== Window Chrome Controls ======

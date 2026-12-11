@@ -2,6 +2,8 @@
 
 基于 **.NET 10 WPF + ATL.NET** 重构的极简黑白灰设计师风格音频封面工作台（原 Python/Tkinter 项目 `AudioCoverRemover` 的全面架构升级版）。
 
+![Audio Cover Studio v1.2](preview.png)
+
 ## 核心特性
 
 - **极简黑白灰设计师界面（Monochrome Studio）**
