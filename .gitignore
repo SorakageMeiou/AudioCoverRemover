@@ -192,3 +192,14 @@ cython_debug/
 #  refer to https://docs.cursor.com/context/ignore-files
 .cursorignore
 .cursorindexingignore
+# .NET / WPF Build & Publish Artifacts
+bin/
+obj/
+.vs/
+*.user
+*.suo
+publish/
+output/
+TestResults/
+1.0/
+.vscode/
